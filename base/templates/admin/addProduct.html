@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport"
+          content="width=device-width,initial-scale=1,user-scalable=0,minimal-ui">
+    <title>Dashor - Responsive Bootstrap 4 Admin Dashboard</title>
+    <meta content="Admin Dashboard" name="description">
+    <meta content="themesdesign" name="author">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link rel="shortcut icon" href="../../static/adminResources/image/favicon.ico">
+    <link href="../../static/adminResources/css/bootstrap.min.css" rel="stylesheet"
+          type="text/css">
+    <link href="../../static/adminResources/css/animate.css" rel="stylesheet"
+          type="text/css">
+    <link href="../../static/adminResources/css/icons.css" rel="stylesheet"
+          type="text/css">
+    <link href="../../static/adminResources/css/style.css" rel="stylesheet"
+          type="text/css">
+</head>
+<body class="fixed-left">
+<!-- Begin page -->
+<div id="wrapper">
+    <!-- ========== Left Sidebar Start ========== -->
+    <div class="left side-menu">
+        <button type="button"
+                class="button-menu-mobile button-menu-mobile-topbar open-left">
+            <i class="ion-close"></i>
+        </button>
+        <!-- LOGO -->
+        <div class="topbar-left">
+            <div class="text-center">
+                <!--<a href="index.html" class="logo"><i class="fa fa-paw"></i> Aplomb</a>-->
+                <a href="../index.html" class="logo"><img
+                        src="../../static/adminResources/image/logo.svg" height="14" alt="logo"></a>
+            </div>
+        </div>
+
+
+        {% include "admin/menu.html" %}
+
+
+        <!-- end sidebarinner -->
+    </div>
+    <!-- Left Sidebar End -->
+    <!-- Start right Content here -->
+    <div class="content-page">
+        <!-- Start content -->
+        <div class="content">
+            <!-- Top Bar Start -->
+            <div class="topbar">
+
+
+                {% include "admin/header.html" %}
+
+
+            </div>
+            <!-- Top Bar End -->
+            <div class="page-content-wrapper">
+                <div class="container-fluid">
+                    <div class="row  justify-content-center">
+                        <div class="col-sm-12">
+                            <div class="page-title-box">
+                                <div class="float-right">
+                                    {#                                    <div class="dropdown">#}
+                                    {#                                        <button#}
+                                    {#                                                class="btn btn-secondary btn-round dropdown-toggle px-3"#}
+                                    {#                                                type="button" id="dropdownMenuButton" data-toggle="dropdown"#}
+                                    {#                                                aria-haspopup="true" aria-expanded="false">#}
+                                    {#                                            <i class="mdi mdi-settings mr-1"></i>Settings#}
+                                    {#                                        </button>#}
+                                    {#                                        <div class="dropdown-menu dropdown-menu-right"#}
+                                    {#                                             aria-labelledby="dropdownMenuButton">#}
+                                    {#                                            <a class="dropdown-item" href="#">Action</a> <a#}
+                                    {#                                                class="dropdown-item" href="#">Another action</a> <a#}
+                                    {#                                                class="dropdown-item" href="#">Something else here</a>#}
+                                    {#                                        </div>#}
+                                    {#                                    </div>#}
+                                </div>
+                                <h4 class="page-title">Add Product</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- end page title end breadcrumb -->
+                    <div class="row  justify-content-center">
+                        <div class="col-md-12">
+                            <div class="card m-b-30">
+                                <div class="card-body">
+
+
+                                    <script>
+                                        function loadSubcategory() {
+
+                                            var deptId = document.getElementById("categoryId").value;
+                                            var subcategory = document.getElementById("subcategoryId");
+
+                                            subcategory.innerHTML = "<option value=''>Loading...</option>";
+
+                                            if (!deptId) {
+                                                subcategory.innerHTML = "<option value=''>Select Employee</option>";
+                                                return;
+                                            }
+
+                                            fetch("/load_subcategory_ajax?dept_id=" + deptId)
+                                                .then(response => response.json())
+                                                .then(data => {
+
+                                                    subcategory.innerHTML = "<option value=''>Select Employee</option>";
+
+                                                    data.forEach(function (item) {
+                                                        var option = document.createElement("option");
+                                                        option.value = item.emp_id;
+                                                        option.text = item.emp_name;
+                                                        subcategory.appendChild(option);
+                                                    });
+
+                                                    if (data.length === 0) {
+                                                        var option = document.createElement("option");
+                                                        option.text = "No Employee Found";
+                                                        subcategory.appendChild(option);
+                                                    }
+                                                });
+                                        }
+                                    </script>
+
+                                    {#                                    <h4 class="mt-0 header-title">Employee details</h4>#}
+                                    {#                                    <p class="text-muted font-14">Please fill in the details below to register a new#}
+                                    {#                                        employee into the system.#}
+                                    {#                                        Ensure all information provided is accurate and complete.#}
+                                    {#                                    </p>#}
+
+                                    <form class="" action="/insert_product" method="POST" enctype="multipart/form-data">
+                                        <div class="form-group">
+                                            <h3 class="page-title">Drowseness Detection</h3>
+
+                                            <br>
+                                          <label>Department</label>
+                                            <select  class="select2 form-control mb-3 custom-select select2-hidden-accessible"
+                                                style="width: 100%; height:36px;" tabindex="-1" aria-hidden="true" name="dept_id" id="categoryId" onchange="loadSubcategory()"
+                                                    required>
+                                                <option value="">Select Department</option>
+                                                {% for i in category_list %}
+                                                    <option value="{{ i.dept_id }}">{{ i.dept_name }}</option>
+                                                {% endfor %}
+                                            </select>
+
+
+
+                                            <label>Employee</label>
+                                            <select  class="select2 form-control mb-3 custom-select select2-hidden-accessible"
+                                                style="width: 100%; height:36px;" tabindex="-1" aria-hidden="true" name="emp_id" id="subcategoryId" required>
+                                                <option value="">Select Employee</option>
+                                            </select>
+
+
+
+
+                                            <label>First name</label> <input type="text"
+                                                                             class="form-control" required
+                                                                             placeholder="fname" name="fname">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Last Name</label>
+                                            <div>
+                                                <input type="text" id="pass2" class="form-control"
+                                                       required placeholder="lname" name="lname">
+                                            </div>
+
+                                        </div>
+
+
+                                        <br>
+
+                                        <div class="form-group">
+                                            <label>Product Name</label>
+                                            <input type="text" class="form-control" name="product_name" required>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label>Price</label>
+                                            <input type="number" class="form-control" name="product_price" required>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label>Description</label>
+                                            <input type="text" class="form-control" name="product_desc" required>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label>Quantity</label>
+                                            <input type="number" class="form-control" name="product_quantity" required>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label>Image</label>
+                                            <input type="file" class="form-control" name="product_image"
+                                                   accept=".jpg,.jpeg,.png" required>
+                                        </div>
+                                        {#                                        <div class="form-group">#}
+                                        {#                                            <label>Employee ID</label>#}
+                                        {#                                            <div>#}
+                                        {#                                                <input type="number" id="pass2" class="form-control"#}
+                                        {#                                                       required placeholder="ID">#}
+                                        {#                                            </div>#}
+                                        {##}
+                                        {#                                        </div>#}
+                                        {##}
+                                        {##}
+                                        {#                                        <div class="form-group">#}
+                                        {#                                            <label>Username</label>#}
+                                        {#                                            <div>#}
+                                        {#                                                <input type="text" id="pass2" class="form-control"#}
+                                        {#                                                       required placeholder="uname">#}
+                                        {#                                            </div>#}
+                                        {##}
+                                        {#                                        </div>#}
+                                        {##}
+                                        {##}
+                                        {#                                        <div class="form-group">#}
+                                        {#                                            <label>Email</label>#}
+                                        {#                                            <div>#}
+                                        {#                                                <input type="email" id="pass2" class="form-control"#}
+                                        {#                                                       required placeholder="email">#}
+                                        {#                                            </div>#}
+                                        {##}
+                                        {#                                        </div>#}
+                                        {##}
+                                        {##}
+                                        {#                                        <h3 class="page-title">Job Information</h3>#}
+                                        {##}
+                                        {##}
+                                        {#                                        <div class="form-group">#}
+                                        {#                                            <label>Employee Designation</label>#}
+                                        {#                                            <div>#}
+                                        {#                                                <input type="text" id="pass2" class="form-control"#}
+                                        {#                                                       required placeholder="designation">#}
+                                        {#                                            </div>#}
+
+                                        {#                                    <label>Employee Department</label>#}
+                                        {#                                        <select class="select2 form-control mb-3 custom-select select2-hidden-accessible"#}
+                                        {#                                                style="width: 100%; height:36px;" tabindex="-1" aria-hidden="true" name="dept_id">#}
+                                        {#                                            <option value="">Select Department</option>#}
+                                        {##}
+                                        {#                                            {% for i in dept_list %}#}
+                                        {#                                                <option value="{{ i.dept_id }}">#}
+                                        {#                                                    {{ i.dept_name }}#}
+                                        {#                                                </option>#}
+                                        {#                                            {% endfor %}#}
+                                        {##}
+                                        {#                                        </select>#}
+                                        <br>
+
+
+                                        {#                                          <div class="form-group">#}
+                                        {#                                            <label>Employee Salary</label>#}
+                                        {#                                            <div>#}
+                                        {#                                                <input type="text" id="pass2" class="form-control"#}
+                                        {#                                                       required placeholder="salary">#}
+                                        {#                                            </div>#}
+                                        {##}
+                                        {#                                        </div>#}
+                                        {##}
+                                        {##}
+                                        {#                                         <div class="form-group">#}
+                                        {#                                            <label>Joining Date</label>#}
+                                        {#                                            <div>#}
+                                        {#                                                <input type="date" id="pass2" class="form-control"#}
+                                        {#                                                        placeholder="joining date">#}
+                                        {#                                            </div>#}
+                                        {##}
+                                        {#                                        </div>#}
+                                        {#                                            <h3 class="page-title">Additional Information</h3>#}
+                                        {##}
+                                        {##}
+                                        {#                                        <div class="form-group">#}
+                                        {#                                            <label>Profile photo</label>#}
+                                        {#                                            <div>#}
+                                        {#                                                <input data-parsley-type="digits" type="file"#}
+                                        {#                                                       class="form-control"#}
+                                        {#                                                       placeholder="photo">#}
+                                        {#                                            </div>#}
+                                        {#                                        </div>#}
+                                        {##}
+                                        {##}
+                                        {#                                        <div class="form-group">#}
+                                        {#                                            <label>Address</label>#}
+                                        {#                                            <div>#}
+                                        {#                                                <textarea  class="form-control" rows="3"></textarea>#}
+                                        {#                                            </div>#}
+                                        {#                                        </div>#}
+                                        {##}
+                                        {##}
+                                        {#                                           <div class="form-group">#}
+                                        {#                                            <label>Phone Number</label>#}
+                                        {#                                            <div>#}
+                                        {#                                                <input type="number" id="pass2" class="form-control"#}
+                                        {#                                                        placeholder="ph number">#}
+                                        {#                                            </div>#}
+                                        {##}
+                                        {#                                        </div>#}
+
+
+                                        <div class="form-group mb-0">
+                                            <div>
+                                                <button type="submit"
+                                                        class="btn btn-secondary waves-effect waves-light">Add
+                                                </button>
+                                                <button type="reset"
+                                                        class="btn btn-danger waves-effect m-l-5">Cancel
+                                                </button>
+                                            </div>
+                                        </div>
+
+
+                                        <br>
+                                        <a href="/">Home</a>
+
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- end col -->
+                        <!-- end col -->
+                    </div>
+                    <!-- end row -->
+                </div>
+                <!-- container -->
+            </div>
+            <!-- Page content Wrapper -->
+        </div>
+        <!-- content -->
+
+
+        {% include "admin/footer.html" %}
+
+
+    </div>
+    <!-- End Right content here -->
+</div>
+<!-- END wrapper -->
+<!-- jQuery  -->
+<script src="../../static/adminResources/js/jquery.min.js"></script>
+<script src="../../static/adminResources/js/popper.min.js"></script>
+<script src="../../static/adminResources/js/bootstrap.min.js"></script>
+<script src="../../static/adminResources/js/modernizr.min.js"></script>
+<script src="../../static/adminResources/js/detect.js"></script>
+<script src="../../static/adminResources/js/fastclick.js"></script>
+<script src="../../static/adminResources/js/jquery.slimscroll.js"></script>
+<script src="../../static/adminResources/js/jquery.blockUI.js"></script>
+<script src="../../static/adminResources/js/waves.js"></script>
+<script src="../../static/adminResources/js/jquery.nicescroll.js"></script>
+<script src="../../static/adminResources/js/jquery.scrollTo.min.js"></script>
+<!-- Parsley js -->
+<script src="../../static/adminResources/js/parsley.min.js"></script>
+<script src="../../static/adminResources/js/form-validation.init.js"></script>
+<!-- App js -->
+<script src="../../static/adminResources/js/app.js"></script>
+</body>
+</html>

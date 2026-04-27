@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport"
+          content="width=device-width,initial-scale=1,user-scalable=0,minimal-ui">
+    <title>Employee Productivity Monitoring System</title>
+    <meta content="User Dashboard" name="description">
+    <meta content="themesdesign" name="author">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link rel="shortcut icon" href="../../static/userResources/image/favicon.ico">
+    <link href="../../static/userResources/css/bootstrap.min.css" rel="stylesheet"
+          type="text/css">
+    <link href="../../static/userResources/css/animate.css" rel="stylesheet"
+          type="text/css">
+    <link href="../../static/userResources/css/icons.css" rel="stylesheet"
+          type="text/css">
+    <link href="../../static/userResources/css/style.css" rel="stylesheet"
+          type="text/css">
+</head>
+<body class="fixed-left">
+<!-- Begin page -->
+<div id="wrapper">
+    <!-- ========== Left Sidebar Start ========== -->
+    <div class="left side-menu">
+        <button type="button"
+                class="button-menu-mobile button-menu-mobile-topbar open-left">
+            <i class="ion-close"></i>
+        </button>
+        <!-- LOGO -->
+        <div class="topbar-left">
+            <div class="text-center">
+                <!--<a href="index.html" class="logo"><i class="fa fa-paw"></i> Aplomb</a>-->
+                <a href="../index.html" class="logo"><img
+                        src="../../static/userResources/image/logo.svg" height="14" alt="logo"></a>
+            </div>
+        </div>
+
+
+        {% include "user/menu.html" %}
+
+
+        <!-- end sidebarinner -->
+    </div>
+    <!-- Left Sidebar End -->
+    <!-- Start right Content here -->
+    <div class="content-page">
+        <!-- Start content -->
+        <div class="content">
+            <!-- Top Bar Start -->
+            <div class="topbar">
+
+
+                {% include "user/header.html" %}
+
+
+            </div>
+            <!-- Top Bar End -->
+            <div class="page-content-wrapper">
+                <div class="container-fluid">
+                    <div class="row  justify-content-center">
+                        <div class="col-sm-12 ">
+                            <div class="page-title-box">
+                                <div class="float-right">
+                                </div>
+                                <h4 class="page-title">Start Camera</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- end page title end breadcrumb -->
+                    <div class="row  justify-content-center">
+                        <div class="col-md-12">
+                            <div class="card m-b-30">
+                                <div class="card-body">
+                                    {#                                    <h4 class="mt-0 header-title">Department details</h4>#}
+                                    <!DOCTYPE html>
+                                    <html>
+                                    <head>
+                                        <title>Camera</title>
+                                    </head>
+                                    <body>
+
+
+                                    <div class="camera-container text-center">
+                                        <h2>Start Detection</h2>
+
+                                        <button onclick="startCamera()"
+                                                class="btn btn-outline-primary waves-effect waves-light mdi mdi-camera">
+                                        </button>
+
+                                        <button onclick="stopCamera()"
+                                                class="btn btn-outline-secondary waves-effect mdi mdi-camera-off">
+                                        </button>
+
+                                        <div id="statusBox" style="margin-top:15px;"></div>
+                                    </div>
+
+                                    <!-- Camera Stream -->
+                                    {#                                    <img src="{{ url_for('video_feed') }}" width="600">#}
+                                    {##}
+                                    {#                                    <br><br>#}
+                                    {##}
+                                    {#                                    <a href="/user_dashboard">Back</a>#}
+
+                                    </body>
+                                    </html>
+
+
+                                </div>
+                            </div>
+                        </div>
+                        <!-- end col -->
+                        <!-- end col -->
+                    </div>
+                    <!-- end row -->
+                </div>
+                <!-- container -->
+            </div>
+            <!-- Page content Wrapper -->
+        </div>
+        <!-- content -->
+
+
+    </div>
+    <!-- End Right content here -->
+</div>
+<!-- END wrapper -->
+<!-- jQuery  -->
+<script>
+function showMessage(message) {
+
+    let color = "alert-info";
+    let emoji = "ℹ️";
+
+    if (message.includes("Started")) {
+        color = "alert-success";
+         emoji = "🟢";
+    } else if (message.includes("Stopped")) {
+        color = "alert-danger";
+         emoji = "🔴";
+    } else if (message.includes("already")) {
+        color = "alert-warning";
+         emoji = "⚠️";
+    } else if (message.includes("Error") || message.includes("expired")) {
+        color = "alert-danger";
+        emoji = "❌";
+    }
+
+    document.getElementById("statusBox").innerHTML =
+        `<div class="alert ${color}" role="alert">
+            ${message}
+        </div>`;
+
+    // ✅ AUTO REMOVE after 3 seconds (IMPORTANT FIX)
+    setTimeout(() => {
+        document.getElementById("statusBox").innerHTML = "";
+    }, 3000);
+}
+
+function showLoading() {
+    document.getElementById("statusBox").innerHTML =
+        `<div class="alert alert-info">⏳ Processing...</div>`;
+}
+
+function startCamera() {
+    showLoading();
+
+    fetch("/start_camera")
+        .then(response => response.text())
+        .then(data => {
+            showMessage(data);
+        });
+}
+
+function stopCamera() {
+    showLoading();
+
+    fetch("/stop_camera")
+        .then(response => response.text())
+        .then(data => {
+            showMessage(data);
+        });
+}
+</script>
+<script src="../../static/userResources/js/jquery.min.js"></script>
+<script src="../../static/userResources/js/popper.min.js"></script>
+<script src="../../static/userResources/js/bootstrap.min.js"></script>
+<script src="../../static/userResources/js/modernizr.min.js"></script>
+<script src="../../static/userResources/js/detect.js"></script>
+<script src="../../static/userResources/js/fastclick.js"></script>
+<script src="../../static/userResources/js/jquery.slimscroll.js"></script>
+<script src="../../static/userResources/js/jquery.blockUI.js"></script>
+<script src="../../static/userResources/js/waves.js"></script>
+<script src="../../static/userResources/js/jquery.nicescroll.js"></script>
+<script src="../../static/userResources/js/jquery.scrollTo.min.js"></script>
+<!-- Parsley js -->
+<script src="../../static/userResources/js/parsley.min.js"></script>
+<script src="../../static/userResources/js/form-validation.init.js"></script>
+<!-- App js -->
+<script src="../../static/userResources/js/app.js"></script>
+</body>
+</html>

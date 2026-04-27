@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport"
+          content="width=device-width,initial-scale=1,user-scalable=0,minimal-ui">
+    <title>Employee Productivity Monitoring System</title>
+    <meta content="Admin Dashboard" name="description">
+    <meta content="themesdesign" name="author">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link rel="shortcut icon" href="../../static/adminResources/image/favicon.ico">
+    <link href="../../static/adminResources/css/bootstrap.min.css" rel="stylesheet"
+          type="text/css">
+    <link href="../../static/adminResources/css/animate.css" rel="stylesheet"
+          type="text/css">
+    <link href="../../static/adminResources/css/icons.css" rel="stylesheet"
+          type="text/css">
+    <link href="../../static/adminResources/css/style.css" rel="stylesheet"
+          type="text/css">
+    <script type="text/javascript">
+        function getEmployees() {
+            deptId = document.getElementById("dept_id")
+            empId = document.getElementById("emp_id")
+            empId.innerHTML = ""
+
+            var ajax = new XMLHttpRequest();
+
+            ajax.onreadystatechange = function () {
+                if (ajax.readyState === 4) {
+                    alert(ajax.responseText);
+                    var jsn = JSON.parse(ajax.responseText);
+
+                    for (var i = 0; i < jsn.length; i++) {
+                        var opt = document.createElement("Option");
+                        opt.value = jsn[i].emp_id;
+                        opt.text = jsn[i].full_name;
+                        empId.options.add(opt);
+                    }
+                }
+            };
+
+            ajax.open("get", "/load_employee_data?dept_id=" + deptId.value, true);
+            ajax.send();
+
+
+        }
+
+    </script>
+</head>
+<body class="fixed-left">
+<!-- Begin page -->
+<div id="wrapper">
+    <!-- ========== Left Sidebar Start ========== -->
+    <div class="left side-menu">
+        <button type="button"
+                class="button-menu-mobile button-menu-mobile-topbar open-left">
+            <i class="ion-close"></i>
+        </button>
+        <!-- LOGO -->
+        <div class="topbar-left">
+            <div class="text-center">
+                <!--<a href="index.html" class="logo"><i class="fa fa-paw"></i> Aplomb</a>-->
+                <a href="../index.html" class="logo"><img
+                        src="../../static/adminResources/image/logo.svg" height="14" alt="logo"></a>
+            </div>
+        </div>
+
+
+        {% include "admin/menu.html" %}
+
+
+        <!-- end sidebarinner -->
+    </div>
+    <!-- Left Sidebar End -->
+    <!-- Start right Content here -->
+    <div class="content-page">
+        <!-- Start content -->
+        <div class="content">
+            <!-- Top Bar Start -->
+            <div class="topbar">
+
+
+                {% include "admin/header.html" %}
+
+
+            </div>
+            <!-- Top Bar End -->
+            <div class="page-content-wrapper">
+                <div class="container-fluid">
+                    <div class="row  justify-content-center">
+                        <div class="col-sm-12 ">
+                            <div class="page-title-box">
+                                <div class="float-right">
+                                </div>
+                                <h4 class="mt-0 header-title">Edit Camera Details</h4>
+
+                                <form class="cmxform" method="POST"
+                                      action="/update_camera?camera_id={{ camera.camera_id }}">
+                                    <fieldset>
+
+                                        <!-- Department -->
+                                        <div class="form-group">
+                                            <label for="dept_id">Department</label>
+                                            <select class="form-control" id="dept_id" name="dept_id"
+                                                    onchange="getEmployees()">
+                                                {% for d in department %}
+                                                    {% if camera.dept_id == d.dept_id %}
+                                                        <option value="{{ d.dept_id }}"
+                                                                selected>{{ d.dept_name }}</option>
+                                                    {% else %}
+                                                        <option value="{{ d.dept_id }}">{{ d.dept_name }}</option>
+                                                    {% endif %}
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+
+                                        <!-- Employee -->
+                                        <div class="form-group">
+                                            <label for="emp_id">Employee</label>
+                                            <select class="form-control" id="emp_id" name="emp_id">
+                                                {% for e in employee %}
+                                                    {% if e.emp_id == camera.emp_id %}
+                                                        <option value="{{ e.emp_id }}"
+                                                                selected>{{ e.full_name }}</option>
+                                                    {% else %}
+                                                        <option value="{{ e.emp_id }}">{{ e.full_name }}</option>
+                                                    {% endif %}
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+
+                                        <!-- Camera Name -->
+                                        <div class="form-group">
+                                            <label for="camera_name">Camera Name</label>
+                                            <input id="camera_name" class="form-control"
+                                                   name="camera_name"
+                                                   type="text"
+                                                   value="{{ camera.camera_name }}"
+                                                   required>
+                                        </div>
+
+                                        <!-- Camera Code -->
+                                        <div class="form-group">
+                                            <label for="camera_code">Camera Code</label>
+                                            <input id="camera_code" class="form-control"
+                                                   name="camera_code"
+                                                   type="text"
+                                                   value="{{ camera.camera_code }}"
+                                                   required>
+                                        </div>
+
+                                        <!-- Buttons -->
+                                        <input class="btn btn-primary" type="submit" value="Edit">
+                                        <a href="/view_camera" class="btn btn-outline-secondary">Cancel</a>
+
+                                    </fieldset>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- end col -->
+            <!-- end col -->
+        </div>
+        <!-- end row -->
+    </div>
+    <!-- container -->
+</div>
+<!-- Page content Wrapper -->
+</div>
+<!-- content -->
+
+</div>
+<!-- End Right content here -->
+</div>
+<!-- END wrapper -->
+<!-- jQuery  -->
+<script src="../../static/adminResources/js/jquery.min.js"></script>
+<script src="../../static/adminResources/js/popper.min.js"></script>
+<script src="../../static/adminResources/js/bootstrap.min.js"></script>
+<script src="../../static/adminResources/js/modernizr.min.js"></script>
+<script src="../../static/adminResources/js/detect.js"></script>
+<script src="../../static/adminResources/js/fastclick.js"></script>
+<script src="../../static/adminResources/js/jquery.slimscroll.js"></script>
+<script src="../../static/adminResources/js/jquery.blockUI.js"></script>
+<script src="../../static/adminResources/js/waves.js"></script>
+<script src="../../static/adminResources/js/jquery.nicescroll.js"></script>
+<script src="../../static/adminResources/js/jquery.scrollTo.min.js"></script>
+<!-- Parsley js -->
+<script src="../../static/adminResources/js/parsley.min.js"></script>
+<script src="../../static/adminResources/js/form-validation.init.js"></script>
+<!-- App js -->
+<script src="../../static/adminResources/js/app.js"></script>
+</body>
+</html>
